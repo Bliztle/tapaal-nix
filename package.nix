@@ -4,6 +4,9 @@
   fetchzip,
   makeWrapper,
   jre,
+  gsettings-desktop-schemas,
+  gtk3,
+  glib,
 }:
 
 stdenv.mkDerivation rec {
@@ -33,7 +36,10 @@ stdenv.mkDerivation rec {
 
     # Replace upstream launcher with wrapped one
     makeWrapper ${jre}/bin/java $out/bin/tapaal \
-      --add-flags "-cp \"$out/lib/*\" \"TAPAAL\""
+      --add-flags "-cp \"$out/lib/*\" \"TAPAAL\"" \
+      --prefix XDG_DATA_DIRS : "${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}" \
+      --prefix XDG_DATA_DIRS : "${gtk3}/share/gsettings-schemas/${gtk3.name}" \
+      --prefix GIO_EXTRA_MODULES : "${glib.out}/lib/gio/modules"
 
     runHook postInstall
   '';
@@ -41,7 +47,7 @@ stdenv.mkDerivation rec {
   meta = with lib; {
     description = "Timed-Arc Petri Net Analyzer";
     homepage = "https://tapaal.net/";
-    license = licenses.gpl3Only; # verify
+    license = licenses.gpl3Only;
     platforms = platforms.linux;
     mainProgram = "tapaal";
   };
