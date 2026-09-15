@@ -11,11 +11,11 @@
 
 stdenv.mkDerivation rec {
   pname = "tapaal";
-  version = "4.0.3";
+  version = "4.0.5";
 
   src = fetchzip {
     url = "https://download.tapaal.net/tapaal/tapaal-4.0/tapaal-${version}-linux64.zip";
-    sha256 = "sha256-ltx7YB8qQNL04bUGz0QTjgeoMsEmL1TbZoG26vHZImQ=";
+    sha256 = "sha256-2vXwKJ6oAxSooysu44zq4mXJbsE7/8L7erXshVtaEeM=";
   };
 
   nativeBuildInputs = [ makeWrapper ];
